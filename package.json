@@ -1,0 +1,49 @@
+{
+  "dependencies": {
+    "@radix-ui/react-dialog": "^1.3.1",
+    "@radix-ui/react-label": "^2.1.17",
+    "@radix-ui/react-select": "^2.4.1",
+    "@radix-ui/react-slot": "^1.5.0",
+    "bcryptjs": "^3.0.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.86.0",
+    "mongoose": "^9.13.2",
+    "next": "16.5.0",
+    "next-auth": "^4.24.15",
+    "openai": "^7.69.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "dotenv": "^18.0.10",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.0",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "name": "automated-news-platform",
+  "private": true,
+  "scripts": {
+    "build": "NODE_OPTIONS=--max-old-space-size=4096 next build",
+    "dev": "next dev",
+    "lint": "eslint",
+    "seed:admin": "tsx scripts/seed-admin.ts",
+    "seed:categories": "tsx scripts/seed-categories.ts",
+    "seed:defaults": "tsx scripts/seed-defaults.ts",
+    "start": "next start",
+    "test": "vitest run",
+    "topics:resolve-sources": "tsx scripts/resolve-topic-sources.ts",
+    "trends:discover": "tsx scripts/discover-trends.ts"
+  },
+  "version": "0.2.0"
+}
