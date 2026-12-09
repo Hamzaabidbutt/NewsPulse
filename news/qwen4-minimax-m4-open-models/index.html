@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen4 Runs on a Laptop, MiniMax M4 Is Still a Promise</title>
+<meta name="description" content="Alibaba&#x27;s Qwen4-35B-A3B ships real Apache-2.0 weights you can run locally. MiniMax&#x27;s 2.74T-parameter M4 is API-only so far — its weights are still weeks away.">
+<link rel="canonical" href="https://hamzaabidbutt.github.io/NewsPulse/news/qwen4-minimax-m4-open-models/">
+<style>
+:root{--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--brand:#0f172a;--accent:#b91c1c;--bg:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:#1d4ed8;text-decoration:none}a:hover{text-decoration:underline}
+header.site{background:var(--brand);color:#fff;padding:14px 0}
+header.site .wrap{max-width:1100px;margin:0 auto;padding:0 20px;display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+header.site h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:28px;letter-spacing:.5px}
+header.site h1 a{color:#fff}header.site h1 a:hover{text-decoration:none}
+header.site .tag{color:#cbd5e1;font-size:14px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.hero{padding:28px 0 8px}.hero h2{font-family:Georgia,serif;font-size:26px;margin:0 0 6px}
+.hero p{color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;padding:24px 0 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:180px;object-fit:cover;display:block}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.card h3{margin:0;font-family:Georgia,serif;font-size:19px;line-height:1.35}
+.card h3 a{color:var(--ink)}.card p.ex{margin:0;color:#374151;font-size:15px}
+.meta{font-size:13px;color:var(--muted);margin-top:auto}
+article.page{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 30px;margin:28px 0 40px}
+article.page h1{font-family:Georgia,serif;font-size:32px;line-height:1.25;margin:6px 0 10px}
+article.page .meta{font-size:14px;margin-bottom:18px}
+article.page figure{margin:0 0 20px}article.page figure img{width:100%;border-radius:8px;display:block}
+article.page figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+article.page h2{font-family:Georgia,serif;font-size:22px;margin:28px 0 8px}
+article.page p{margin:0 0 14px}article.page ul,article.page ol{margin:0 0 14px;padding-left:24px}
+article.page blockquote{border-left:3px solid var(--accent);margin:0 0 14px;padding:4px 16px;color:#374151}
+.back{margin:0 0 28px}.about{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin:0 0 40px}
+.about h2{font-family:Georgia,serif;margin:0 0 6px;font-size:20px}.about p{margin:0;color:#374151}
+footer.site{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:14px}
+@media(max-width:640px){article.page{padding:20px 18px}article.page h1{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap"><h1><a href="/">NewsPulse</a></h1><span class="tag">Latest News, Breaking Stories &amp; Analysis</span></div></header>
+<main class="wrap">
+<article class="page"><span class="cat">Technology</span><h1>Qwen4 Runs on a Laptop; MiniMax M4 Is Still a Promise</h1><div class="meta">2026-12-07 · NewsPulse AI Desk</div><figure><img src="https://upload.wikimedia.org/wikipedia/commons/b/ba/Quantum_Computing_for_Google_Goggles_%284171280876%29.jpg" alt="Advanced computing hardware, illustrative image"><figcaption>Image: Photo by Steve Jurvetson, via Openverse / Wikimedia Commons (CC BY)</figcaption></figure><p>Two Chinese AI model launches landed on 3–4 December 2026, and on a news feed they look like the same story. They are not. Alibaba&rsquo;s Qwen4-35B-A3B shipped on Friday 4 December as real, downloadable weights under the Apache-2.0 licence — a model you can run on a laptop the same afternoon. MiniMax&rsquo;s M4, a far bigger model at 2.74 trillion parameters, shipped a technical report and an API. Its weights are a promise, expected &ldquo;within weeks&rdquo; after safety checks. Both announcements used the word &ldquo;open&rdquo;. Only one of them is something you can build on today.</p>
+<h2>What Qwen4 actually ships</h2>
+<p>Qwen4-35B-A3B is a natively multimodal mixture-of-experts model: it takes text, images and video as input and returns text. The headline numbers, as published by Hugging Face in its 4 December release post, are about 35 billion total parameters with roughly 3.8 billion active per token, spread across 256 routed experts, plus about 20.5 billion parameters in a per-layer n-gram embedding table, for roughly 56 billion parameters in total. It has a native context window of 1 million tokens (1,048,576), and it is released under the Apache-2.0 licence.</p>
+<p>The architecture is built for running models rather than training them. The text decoder alternates Gated DeltaNet layers, which keep a fixed-size memory as they read, with a sparse-attention layer that groups tokens and reads only the most relevant ones. Images pass through a vision transformer, and video is sampled at two frames per second. The practical payoff is efficiency: with only a few billion parameters active per token, the model fits on personal hardware when quantised.</p>
+<p>That is where this release separates itself from an announcement. Qwen4-35B-A3B arrived with day-one support in transformers, llama.cpp, MLX, vLLM and SGLang, and quantised GGUF builds — Q4_K_M, Q6_K and Q8_0 — sit on Hugging Face next to the full weights. A single command can pull a build and serve it locally. Hugging Face reports that multi-token prediction, available out of the box, raised generation speed by 22% on an Apple M5 chip with the Q4 quantisation. Reasoning effort has four levels — xhigh, high, low and off — and defaults to high, so turning it down for simple classification or extraction work is a quick way to save tokens.</p>
+<h2>MiniMax M4: the bigger claim, the empty repository</h2>
+<p>MiniMax M4 is, on paper, the bigger story. MiniMax describes it as a natively multimodal mixture-of-experts model with 2.74 trillion total parameters and 66 billion active per token, with a 1-million-token context window. It was built around a specific constraint — not enough memory bandwidth — using a new sparse attention mechanism the company calls MSA2 and a companion system, MFlashKV, that pushes most of the key-value cache to SSD storage. MiniMax says per-token cache requirements fall fourfold compared with the previous version, while prefill throughput rises 4.48 times and decoding throughput eight times. The model was trained across Huawei Ascend 950DT and T-Head Zhenwu M890 accelerators, and MiniMax claims that at 100 output tokens per second on a 950DT chip it reaches three times the throughput of Kimi K3.1 on an Nvidia GB300, crediting the Kimi figures to SemiAnalysis.</p>
+<p>All of those figures are MiniMax&rsquo;s own claims, published in its research post. They have not been independently verified, and the launch-day benchmark numbers from any maker should be treated as a starting point, not a verdict.</p>
+<p>What is verifiable is the delivery. M4 is available now through MiniMax&rsquo;s API, priced at $0.80 per million input tokens, $3.10 per million output tokens and $0.05 per million cached input tokens. The weights are not released. MiniMax says in its own post that it will open-source them after internal and third-party safety evaluations, and hopes to finish that within the next few weeks. When the model repository was checked on 4 December, it held the technical report and a README saying the weights would come soon — no weights, and no licence file.</p>
+<p>So the honest planning assumption for M4 this week is an API, a partner host, or a price signal that makes hosted inference cheaper. Self-hosting is not on the table yet. That is a real product — just not the one the word &ldquo;open&rdquo; suggests.</p>
+<h2>How to tell a release from a promise</h2>
+<p>The two launches make a useful checklist for any model described as open. Before it enters a plan, five questions answer most of it, and each takes minutes:</p>
+<ol>
+<li>Can I download the weights today, from a link I tested myself?</li>
+<li>Is there a licence file, and does it allow my use, including commercial and hosted use?</li>
+<li>Is there an instruction-tuned build, or only a base model?</li>
+<li>Does my serving stack support it, on hardware I can rent or own?</li>
+<li>Who ran the benchmarks I am relying on?</li>
+</ol>
+<p>Qwen4 answers all five today. M4 answers the last one and defers the rest. The gap matters because teams that read &ldquo;open-weight&rdquo; and budget for self-hosting have made a bet on a date nobody has published. The fix is simple: open the repository, not the blog post, and look for the weights and the licence file before planning anything around them.</p>
+<h2>Why this week matters</h2>
+<p>The two launches arrived in the same week as Google&rsquo;s MedGemma 2 for health developers, announced on 3 December in two sizes — a 26-billion-parameter mixture-of-experts model activating 4 billion parameters per token, and a smaller E4B model for edge devices. The pattern is clear: capable models are getting cheaper to run, and the ones with downloadable weights are the ones small teams can actually adopt.</p>
+<p>For now, the split is simple. If you want a frontier-class model on your own machine this week, Qwen4 is the one you can download. If you want MiniMax&rsquo;s biggest model, you can use its API — and set a reminder on the repository&rsquo;s releases page, not on the news, for the day the weights actually land.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is MiniMax M4 open source?</h3>
+<p>Not yet. MiniMax has said it plans to open-source the weights after internal and third-party safety evaluations, hopefully within a few weeks. As of 4 December, only the technical report was in the repository — no weights and no licence file. Until the weights are published, M4 should be described as API-only, not open-weight.</p>
+<h3>Can Qwen4-35B-A3B really run on a laptop?</h3>
+<p>The full model is about 35 billion parameters, but only around 3.8 billion are active per token, and quantised GGUF builds (Q4_K_M, Q6_K, Q8_0) are published alongside the full weights, with day-one support in llama.cpp and MLX. Whether it runs well on a specific laptop depends on the quantisation, the context length actually used and the runtime — a 1-million-token window is not a promise that a machine can hold it. Load the Q4 build, watch memory use, and measure.</p>
+<h3>What does &ldquo;open weights&rdquo; mean?</h3>
+<p>It means the trained parameters are published under a stated licence, so you can download them and run or fine-tune them on your own hardware. It says nothing about the training data, and it does not promise that the licence allows every use. Always read the licence file itself.</p>
+<h2>Sources</h2>
+<ul>
+<li>&ldquo;Qwen 4 Is Downloadable, MiniMax M4 Is a Promise&rdquo; — AIGS, https://ai-gs.net/en/blog/qwen4-open-weights-vs-minimax-m4</li>
+<li>&ldquo;AI Model News 4 December 2026&rdquo; — IHA Cloud, https://ihacloud.co/blog/ai-model-news-4-december-2026</li>
+<li>&ldquo;AI Launches December 2026&rdquo; — SW Architect, https://www.swarchitect.net/en/ai-launches-2026-12/</li>
+<li>&ldquo;AI &amp; Tech Digest, 4 December 2026&rdquo; — Bitdoze, https://www.bitdoze.com/news/2026-12-04/</li>
+</ul><p class="back"><a href="/">&larr; Back to all news</a></p></article><script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Qwen4 Runs on a Laptop; MiniMax M4 Is Still a Promise", "datePublished": "2026-12-07", "author": {"@type": "Organization", "name": "NewsPulse AI Desk"}, "articleSection": "Technology", "image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Quantum_Computing_for_Google_Goggles_%284171280876%29.jpg"}</script>
+</main>
+<footer class="site"><div class="wrap">NewsPulse — articles are AI-assisted drafts reviewed by a human editor. Author: NewsPulse AI Desk.</div></footer>
+</body>
+</html>
