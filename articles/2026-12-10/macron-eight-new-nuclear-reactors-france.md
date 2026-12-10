@@ -69,7 +69,7 @@ For now, the eight reactors exist only as a decision, four sites and a date — 
 Fourteen: six EPR2 reactors at Penly, Gravelines and Bugey, due in service between 2038 and 2043, plus eight more at Chinon, Nogent-sur-Seine, Le Blayais and Creys-Malville, due from around 2050. A further six could follow if EDF decides by 2030 to build at Tricastin, Belleville and Golfech.
 
 **When will the eight new reactors start operating?**
-From around 2050, according to Macron's announcement. EDF will prepare a final investment decision by 2030, with preparatory work on the first two sites starting in 2031.
+From around 2050, according to Macron's announcement.
 
 **How much will the eight new reactors cost?**
 No cost estimate was published. The first six reactors are estimated at about €72.8 billion at 2020 prices.
